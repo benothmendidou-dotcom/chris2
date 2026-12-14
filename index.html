@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Scene</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html {
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #000;
+  }
+
+  /* Furthest background: snowing outdoor scene */
+  .outdoor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #0a1a2f 0%, #1e3a5f 40%, #2c4a6e 70%, #4a6a8a 100%);
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  /* Snowflakes */
+  .snowflake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0); opacity: 0.9; }
+    100% { transform: translateY(110vh) translateX(var(--sway)); opacity: 0.3; }
+  }
+
+  /* Living room layer */
+  .living-room {
+    position: fixed;
+    top: 10%;
+    left: 5%;
+    width: 90%;
+    height: 80%;
+    background: linear-gradient(to bottom, #5c3a21 0%, #3e2716 100%);
+    border: 15px solid #8b5a2b;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* Window cutout so outdoor snow shows through */
+  .window {
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    width: 70%;
+    height: 50%;
+    background: transparent;
+    border: 12px solid #d4a574;
+    border-radius: 5px;
+    box-shadow: inset 0 0 30px rgba(255,255,255,0.1);
+  }
+  .window::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #d4a574;
+  }
+  .window::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: #d4a574;
+  }
+
+  /* Floor */
+  .floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    background: linear-gradient(to top, #6b4423, #8b5a2b);
+  }
+
+  /* Fireplace */
+  .fireplace {
+    position: absolute;
+    bottom: 25%;
+    right: 8%;
+    width: 120px;
+    height: 100px;
+    background: #4a2c0f;
+    border: 4px solid #8b5a2b;
+  }
+  .fire {
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 40px;
+    background: radial-gradient(circle, #ff6b00, #ffaa00);
+    border-radius: 50% 50% 0 0;
+    animation: flicker 0.5s infinite alternate;
+  }
+  @keyframes flicker {
+    0% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1.1); opacity: 0.9; }
+  }
+
+  /* Christmas tree in the middle/front */
+  .tree-container {
+    position: fixed;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tree-part {
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #0d5c0d;
+    position: relative;
+    margin-top: -20px;
+  }
+  .tree-part:nth-child(1) {
+    border-left-width: 40px;
+    border-right-width: 40px;
+    border-bottom-width: 60px;
+  }
+  .tree-part:nth-child(2) {
+    border-left-width: 55px;
+    border-right-width: 55px;
+    border-bottom-width: 70px;
+  }
+  .tree-part:nth-child(3) {
+    border-left-width: 70px;
+    border-right-width: 70px;
+    border-bottom-width: 80px;
+  }
+  .tree-part:nth-child(4) {
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom-width: 90px;
+  }
+
+  /* Lights on tree */
+  .ornament {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: twinkle 1.5s infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  .trunk {
+    width: 20px;
+    height: 40px;
+    background: #5c3a21;
+    margin-top: -10px;
+  }
+
+  .star {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: gold;
+    font-size: 30px;
+    text-shadow: 0 0 10px gold;
+  }
+
+  /* Presents */
+  .presents {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    gap: 10px;
+  }
+  .present {
+    width: 30px;
+    height: 25px;
+    background: #c00;
+    border: 2px solid #fff;
+  }
+  .present:nth-child(2) { background: #00c; }
+  .present:nth-child(3) { background: #0c0; }
+
+  h1 {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    text-shadow: 2px 2px 4px #000;
+    z-index: 4;
+    font-size: 2.5em;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <h1>Merry Christmas!</h1>
+
+  <!-- Outdoor snowing scene -->
+  <div class="outdoor" id="outdoor"></div>
+
+  <!-- Living room -->
+  <div class="living-room">
+    <div class="window"></div>
+    <div class="floor"></div>
+    <div class="fireplace">
+      <div class="fire"></div>
+    </div>
+  </div>
+
+  <!-- Christmas tree in front -->
+  <div class="tree-container">
+    <div class="star">★</div>
+    <div class="tree-part"></div>
+    <div class="tree-part"></div>
+    <div class="tree-part"></div>
+    <div class="tree-part"></div>
+    <div class="trunk"></div>
+    <div class="presents">
+      <div class="present"></div>
+      <div class="present"></div>
+      <div class="present"></div>
+    </div>
+  </div>
+
+<script>
+  // Generate snowflakes
+  const outdoor = document.getElementById('outdoor');
+  const snowflakeCount = 80;
+  for (let i = 0; i < snowflakeCount; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    const size = Math.random() * 6 + 2;
+    flake.style.width = size + 'px';
+    flake.style.height = size + 'px';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    flake.style.animationDelay = (Math.random() * 5) + 's';
+    flake.style.setProperty('--sway', (Math.random() * 40 - 20) + 'px');
+    outdoor.appendChild(flake);
+  }
+
+  // Add some ornaments to the tree
+  const treeParts = document.querySelectorAll('.tree-part');
+  const colors = ['#ff0000', '#ffff00', '#0000ff', '#ff00ff', '#00ffff'];
+  treeParts.forEach((part, idx) => {
+    for (let j = 0; j < 3; j++) {
+      const ornament = document.createElement('div');
+      ornament.className = 'ornament';
+      ornament.style.background = colors[(idx + j) % colors.length];
+      ornament.style.left = (20 + j * 25) + '%';
+      ornament.style.top = (30 + j * 20) + '%';
+      part.appendChild(ornament);
+    }
+  });
+</script>
+</body>
+</html>
