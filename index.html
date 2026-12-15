@@ -4,428 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Scene</title>
+<title>Merry Christmas!</title>
 
 <style>
-
-/* ==================================
-   GENERAL SETTINGS
-================================== */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
+body {
     overflow: hidden;
-    background: #000;
-    font-family: Arial, sans-serif;
+    background: #101b36;
+    font-family: Georgia, serif;
 }
-
-/* ==================================
-   MAIN SCENE
-================================== */
 
 .scene {
     position: fixed;
     inset: 0;
     perspective: 1000px;
-}
-
-/* All three parallax layers */
-
-.outdoor,
-.living-room,
-.tree-container {
-    position: absolute;
-    inset: 0;
-
-    transform-style: preserve-3d;
-    will-change: transform;
-
-    transition: transform 0.15s ease-out;
-}
-
-/* ==================================
-   1. OUTDOOR BACKGROUND
-================================== */
-
-/*
-Recommended artwork:
-1920 x 1080 px
-Format: JPG
-Filename: outdoor.jpg
-*/
-
-.outdoor {
-    z-index: 1;
     overflow: hidden;
 }
 
-.outdoor img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    display: block;
+/* OUTDOOR PLACEHOLDER */
+.outdoor {
+    position: absolute;
+    inset: -5%;
+    width: 110%;
+    height: 110%;
+    background: linear-gradient(
+        to bottom,
+        #101b36 0%,
+        #263c60 55%,
+        #d5e5f2 100%
+    );
+    z-index: 1;
+    will-change: transform;
+    overflow: hidden;
 }
 
-/* ==================================
-   2. LIVING ROOM BACKGROUND
-================================== */
-
-/*
-Recommended artwork:
-1920 x 1080 px
-Format: PNG
-Filename: room.png
-
-Transparent background recommended.
-*/
-
+/* LIVING ROOM PLACEHOLDER */
 .living-room {
+    position: absolute;
+    top: 8%;
+    left: 4%;
+    width: 92%;
+    height: 84%;
+    background: linear-gradient(
+        to bottom,
+        #593b2c,
+        #2c1b18
+    );
+    border: 15px solid #754b32;
+    border-radius: 10px;
     z-index: 2;
-    pointer-events: none;
+    will-change: transform;
 }
 
-.living-room img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-    display: block;
-}
-
-/* ==================================
-   3. CHRISTMAS TREE VIDEO
-================================== */
-
-/*
-Recommended artwork:
-600 x 900 px
-Format: MP4
-Filename: tree.mp4
-
-For transparency, use WebM with alpha
-instead of standard MP4.
-*/
-
+/* TREE GIF */
 .tree-container {
-    z-index: 3;
-
+    position: absolute;
+    inset: 0;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-
-    padding-bottom: 2%;
-
+    align-items: center;
+    padding-bottom: 12%;
+    z-index: 3;
     pointer-events: none;
+    will-change: transform;
 }
 
-.tree-container video {
+.tree-container img {
     width: 600px;
     height: 900px;
-
-    max-width: 90vw;
-    max-height: 90vh;
-
+    max-width: 45vw;
+    max-height: 85vh;
     object-fit: contain;
-    display: block;
 }
 
-/* ==================================
-   4. SNOWFALL
-================================== */
+/* TITLE */
+.title {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #fff3d5;
+    font-size: clamp(25px, 4vw, 48px);
+    text-align: center;
+    text-shadow:
+        0 3px 10px rgba(0,0,0,0.6),
+        0 0 20px rgba(255,255,255,0.3);
+    white-space: nowrap;
+}
 
+/* SNOW */
 .snowflake {
     position: absolute;
-
-    background: white;
-    border-radius: 50%;
-
-    opacity: 0.8;
-
-    pointer-events: none;
-
-    animation: fall linear infinite;
-
-    z-index: 5;
-}
-
-@keyframes fall {
-
-    0% {
-        transform: translateY(-10vh) translateX(0);
-        opacity: 0.9;
-    }
-
-    100% {
-        transform:
-            translateY(110vh)
-            translateX(var(--sway));
-
-        opacity: 0.3;
-    }
-
-}
-
-/* ==================================
-   5. CHRISTMAS TITLE
-================================== */
-
-h1 {
-    position: fixed;
-
-    top: 20px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
+    top: -20px;
     color: white;
-
-    text-shadow: 2px 2px 4px #000;
-
-    z-index: 10;
-
-    font-size: 2.5em;
-
     pointer-events: none;
+    user-select: none;
+    opacity: 0.85;
+    animation: snowfall linear infinite;
 }
 
-/* ==================================
-   6. RESPONSIVE SETTINGS
-================================== */
-
-@media (max-width: 768px) {
-
-    .tree-container video {
-        width: 400px;
-        height: 650px;
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0);
     }
-
-    h1 {
-        font-size: 1.8em;
+    100% {
+        transform: translateY(110vh) translateX(50px);
     }
-
 }
 
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .living-room {
+        left: 2%;
+        width: 96%;
+        border-width: 8px;
+    }
+
+    .tree-container img {
+        width: 90vw;
+        height: 75vh;
+        max-width: none;
+        max-height: none;
+    }
+
+    .title {
+        top: 3%;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<!-- CHRISTMAS TITLE -->
-
-<h1>Merry Christmas!</h1>
-
-
 <div class="scene">
 
+    <!-- OUTDOOR BACKGROUND -->
+    <div class="outdoor" id="outdoor"></div>
 
-    <!-- ==================================
-         OUTDOOR BACKGROUND
-    ================================== -->
+    <!-- LIVING ROOM -->
+    <div class="living-room" id="livingRoom"></div>
 
-    <div class="outdoor" id="outdoor">
-
-        <img
-            src="images/outdoor.jpg"
-            alt="Snowy outdoor scenery"
-        >
-
+    <!-- CHRISTMAS TREE GIF -->
+    <div class="tree-container" id="treeContainer">
+        <img src="images/Tree.gif" alt="Animated Christmas Tree">
     </div>
 
-
-    <!-- ==================================
-         LIVING ROOM BACKGROUND
-    ================================== -->
-
-    <div class="living-room">
-
-        <img
-            src="images/room.png"
-            alt="Christmas living room"
-        >
-
-    </div>
-
-
-    <!-- ==================================
-         ANIMATED CHRISTMAS TREE
-    ================================== -->
-
-    <div class="tree-container">
-
-        <video
-            id="treeVideo"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-        >
-
-            <source
-                src="images/Tree.gif"
-                type="video/mp4"
-            >
-
-        </video>
-
-    </div>
-
+    <!-- TITLE -->
+    <h1 class="title">Merry Christmas!</h1>
 
 </div>
 
-
 <script>
-
-/* ==================================
-   1. SNOW GENERATION
-================================== */
-
-const outdoor = document.getElementById('outdoor');
-
-for (let i = 0; i < 80; i++) {
-
-    const flake = document.createElement('div');
-
-    flake.className = 'snowflake';
-
-    const size = Math.random() * 6 + 2;
-
-    flake.style.width = size + 'px';
-    flake.style.height = size + 'px';
-
-    flake.style.left = Math.random() * 100 + '%';
-
-    flake.style.animationDuration =
-        (Math.random() * 5 + 5) + 's';
-
-    flake.style.animationDelay =
-        (Math.random() * 5) + 's';
-
-    flake.style.setProperty(
-        '--sway',
-        (Math.random() * 40 - 20) + 'px'
-    );
-
-    outdoor.appendChild(flake);
-
-}
-
-
-/* ==================================
-   2. PARALLAX LAYERS
-================================== */
-
-const layers = {
-
-    outdoor: {
-        el: document.querySelector('.outdoor'),
-        depth: 0.15
-    },
-
-    room: {
-        el: document.querySelector('.living-room'),
-        depth: 0.35
-    },
-
-    tree: {
-        el: document.querySelector('.tree-container'),
-        depth: 0.6
-    }
-
-};
-
-
-/* ==================================
-   3. MOUSE TRACKING
-================================== */
+/* MOUSE PARALLAX */
+const outdoor = document.getElementById("outdoor");
+const livingRoom = document.getElementById("livingRoom");
+const tree = document.getElementById("treeContainer");
 
 let mouseX = 0;
 let mouseY = 0;
 
-let targetX = 0;
-let targetY = 0;
+let currentX = 0;
+let currentY = 0;
 
-
-document.addEventListener('mousemove', (e) => {
-
-    mouseX =
-        (e.clientX / window.innerWidth - 0.5) * 2;
-
-    mouseY =
-        (e.clientY / window.innerHeight - 0.5) * 2;
-
+window.addEventListener("mousemove", (event) => {
+    mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
 });
 
+function animateParallax() {
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
 
-/* ==================================
-   4. SMOOTH PARALLAX ANIMATION
-================================== */
+    outdoor.style.transform =
+        `translate(${currentX * -15}px, ${currentY * -15}px)`;
 
-function updateParallax() {
+    livingRoom.style.transform =
+        `translate(${currentX * -30}px, ${currentY * -30}px)`;
 
-    targetX += (mouseX - targetX) * 0.08;
+    tree.style.transform =
+        `translate(${currentX * -45}px, ${currentY * -45}px)`;
 
-    targetY += (mouseY - targetY) * 0.08;
-
-
-    /* Dynamic zoom */
-
-    const zoom =
-        1.08 +
-        Math.sqrt(
-            targetX * targetX +
-            targetY * targetY
-        ) * 0.04;
-
-
-    /* Independent layer movement */
-
-    for (const key in layers) {
-
-        const layer = layers[key];
-
-        const moveX =
-            targetX * layer.depth * 80;
-
-        const moveY =
-            targetY * layer.depth * 50;
-
-
-        layer.el.style.transform =
-            `translate(${moveX}px, ${moveY}px) scale(${zoom})`;
-
-    }
-
-
-    requestAnimationFrame(updateParallax);
-
+    requestAnimationFrame(animateParallax);
 }
 
+animateParallax();
 
-/* Start animation */
+/* SNOWFALL */
+const snowContainer = document.getElementById("outdoor");
 
-updateParallax();
+function createSnowflake() {
+    const snowflake = document.createElement("div");
 
+    snowflake.className = "snowflake";
+    snowflake.textContent = "❄";
 
-/* ==================================
-   5. ENSURE VIDEO PLAYBACK
-================================== */
+    const size = Math.random() * 12 + 8;
+    const duration = Math.random() * 8 + 5;
 
-const treeVideo = document.getElementById('treeVideo');
+    snowflake.style.left = Math.random() * 100 + "%";
+    snowflake.style.fontSize = size + "px";
+    snowflake.style.animationDuration = duration + "s";
+    snowflake.style.opacity = Math.random() * 0.6 + 0.3;
 
-treeVideo.addEventListener('ended', () => {
-    treeVideo.currentTime = 0;
-    treeVideo.play();
-});
+    snowContainer.appendChild(snowflake);
 
+    setTimeout(() => {
+        snowflake.remove();
+    }, duration * 1000);
+}
+
+setInterval(createSnowflake, 180);
+
+/* INITIAL SNOW */
+for (let i = 0; i < 35; i++) {
+    setTimeout(createSnowflake, Math.random() * 4000);
+}
 </script>
 
 </body>
