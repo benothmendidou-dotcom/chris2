@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -167,7 +168,6 @@ body {
         #172744 55%,
         #0b1427 100%
     );
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -426,7 +426,6 @@ body {
 
 </section>
 
-
 <!-- LOADING SCREEN -->
 
 <section id="loadingScreen" class="screen hidden-screen">
@@ -445,9 +444,8 @@ body {
 
             <div class="loading-progress" id="loadingProgress">
 
-                <!-- Your custom peppermint image -->
                 <img
-                    src="peppermint (1).png"
+                    src="peppermint(1).png"
                     class="peppermint-tip"
                     alt=""
                 >
@@ -476,7 +474,6 @@ body {
 
 </section>
 
-
 <!-- INSIDE HOUSE -->
 
 <section id="inside" class="screen hidden-screen">
@@ -500,29 +497,19 @@ body {
 
 </section>
 
-
 <script>
 
 /* EDITABLE CHRISTMAS TIPS */
 
 const christmasTips = [
-
     "Christmas trees were once decorated with real candles.",
-
     "The tradition of hanging stockings is associated with the legend of Saint Nicholas.",
-
     "Snowflakes usually have six sides because of the way water molecules arrange themselves when freezing.",
-
     "The first artificial Christmas trees were made using dyed goose feathers.",
-
     "Poinsettias are native to Mexico and are strongly associated with Christmas.",
-
     "The word Noel comes from an old French word associated with Christmas.",
-
     "The tradition of decorating evergreen trees goes back centuries.",
-
     "Candy canes are traditionally associated with Christmas celebrations."
-
 ];
 
 const selectedTip =
@@ -546,7 +533,6 @@ let knockCount = 0;
 let entering = false;
 let audioContext;
 
-
 function playKnock() {
 
     if (!audioContext) {
@@ -566,7 +552,6 @@ function playKnock() {
     const gain = audioContext.createGain();
 
     oscillator.type = "triangle";
-
     oscillator.frequency.setValueAtTime(115, now);
 
     oscillator.frequency.exponentialRampToValueAtTime(
@@ -602,7 +587,6 @@ const loadingProgress =
 const loadingPercentage =
     document.getElementById("loadingPercentage");
 
-
 function updateLoadingBar(value) {
 
     loadingProgress.style.width = value + "%";
@@ -610,14 +594,12 @@ function updateLoadingBar(value) {
     loadingPercentage.textContent =
         Math.floor(value) + "%";
 
-    // Rotate the peppermint as it travels along the loading bar.
-    const peppermintTip = document.querySelector(".peppermint-tip");
+    const peppermintTip =
+        document.querySelector(".peppermint-tip");
 
     peppermintTip.style.transform =
         `translateY(-50%) rotate(${value * 18}deg)`;
-
 }
-
 
 function preloadTree() {
 
@@ -636,9 +618,7 @@ function preloadTree() {
         image.onerror = () => resolve();
 
     });
-
 }
-
 
 async function startLoading() {
 
@@ -647,10 +627,8 @@ async function startLoading() {
 
     updateLoadingBar(0);
 
-    // Preload the tree while the decorative bar runs.
     preloadTree();
 
-    // Loading bar takes approximately 5 seconds.
     const loadingDuration = 5000;
     const loadingStart = performance.now();
 
@@ -686,7 +664,6 @@ async function startLoading() {
 
     inside.classList.remove("hidden-screen");
     inside.classList.add("visible-screen");
-
 }
 
 
@@ -786,7 +763,6 @@ window.addEventListener("mousemove", (event) => {
         (event.clientY / window.innerHeight - 0.5) * 2;
 
 });
-
 
 function animateParallax() {
 
