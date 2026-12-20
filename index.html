@@ -23,7 +23,7 @@ body {
     position: fixed;
     inset: 0;
     overflow: hidden;
-    transition: opacity 1.6s ease;
+    transition: opacity 1.5s ease;
 }
 
 .visible-screen {
@@ -36,16 +36,12 @@ body {
     pointer-events: none;
 }
 
-/* =====================================
-   OUTSIDE MAIN MENU
-===================================== */
+/* OUTSIDE MAIN MENU */
 
 #outside {
     z-index: 10;
     background: #101b36;
 }
-
-/* Exterior image placeholder */
 
 .outside-background {
     position: absolute;
@@ -56,8 +52,6 @@ body {
     z-index: 1;
 }
 
-/* Cold blue atmosphere over everything */
-
 .blue-atmosphere {
     position: absolute;
     inset: 0;
@@ -65,8 +59,6 @@ body {
     z-index: 2;
     pointer-events: none;
 }
-
-/* Doorstep image placeholder */
 
 .doorstep-container {
     position: absolute;
@@ -87,8 +79,6 @@ body {
     height: 100%;
     object-fit: contain;
 }
-
-/* Main title */
 
 .menu-title {
     position: absolute;
@@ -116,8 +106,6 @@ body {
     width: 90%;
 }
 
-/* Invisible clickable door */
-
 .door-button {
     position: absolute;
     left: 41%;
@@ -135,8 +123,6 @@ body {
     outline-offset: 5px;
 }
 
-/* Knock message */
-
 .knock-message {
     position: absolute;
     bottom: 7%;
@@ -150,9 +136,7 @@ body {
     white-space: nowrap;
 }
 
-/* =====================================
-   OUTSIDE SNOW
-===================================== */
+/* SNOWFALL */
 
 .snowflake {
     position: absolute;
@@ -169,22 +153,135 @@ body {
     0% {
         transform: translateY(-10px) translateX(0);
     }
-
     100% {
         transform: translateY(110vh) translateX(50px);
     }
 }
 
-/* =====================================
-   INSIDE HOUSE
-===================================== */
+/* PEPPERMINT LOADING SCREEN */
+
+#loadingScreen {
+    z-index: 20;
+    background: radial-gradient(
+        ellipse at center,
+        #263c60 0%,
+        #172744 55%,
+        #0b1427 100%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.loading-content {
+    width: min(650px, 85vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 25px;
+}
+
+.loading-heading {
+    color: #fff0d2;
+    font-size: clamp(27px, 4vw, 45px);
+    text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+}
+
+.loading-subtitle {
+    color: #c9d9ed;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* LOADING BAR */
+
+.loading-bar {
+    position: relative;
+    width: 100%;
+    height: 25px;
+    background: #f8f0df;
+    border: 3px solid #fff8e9;
+    border-radius: 30px;
+    box-shadow:
+        0 0 12px rgba(255,255,255,0.25),
+        0 5px 15px rgba(0,0,0,0.3);
+    margin-top: 15px;
+}
+
+.loading-progress {
+    position: relative;
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: repeating-linear-gradient(
+        135deg,
+        #d92535 0px,
+        #d92535 12px,
+        #ffffff 12px,
+        #ffffff 24px
+    );
+    transition: width 0.15s linear;
+}
+
+/* CUSTOM PEPPERMINT IMAGE */
+
+.peppermint-tip {
+    position: absolute;
+    top: 50%;
+    right: -22px;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* PERCENTAGE */
+
+.loading-percentage {
+    color: #fff4df;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+/* DID YOU KNOW */
+
+.tip-container {
+    margin-top: 30px;
+    width: 100%;
+    min-height: 105px;
+    padding: 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+}
+
+.tip-heading {
+    color: #f2c5c5;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.tip-text {
+    color: #f1e9df;
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.6;
+}
+
+/* INSIDE HOUSE */
 
 #inside {
     z-index: 1;
     background: #101b36;
 }
-
-/* Outdoor view through the room */
 
 .outdoor {
     position: absolute;
@@ -202,8 +299,6 @@ body {
     will-change: transform;
 }
 
-/* Living room placeholder */
-
 .living-room {
     position: absolute;
     top: 8%;
@@ -220,8 +315,6 @@ body {
     z-index: 2;
     will-change: transform;
 }
-
-/* Animated tree */
 
 .tree-container {
     position: absolute;
@@ -244,8 +337,6 @@ body {
     background: transparent;
 }
 
-/* Interior title */
-
 .inside-title {
     position: absolute;
     top: 4%;
@@ -259,12 +350,9 @@ body {
     white-space: nowrap;
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
-
     .doorstep-container {
         width: 95%;
         height: 30%;
@@ -295,48 +383,44 @@ body {
     .menu-subtitle {
         top: 19%;
     }
+
+    .loading-content {
+        gap: 17px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- =====================================
-     OUTSIDE MAIN MENU
-===================================== -->
+<!-- OUTSIDE MAIN MENU -->
 
 <section id="outside" class="screen visible-screen">
 
-    <!-- Outside house placeholder -->
     <img
         class="outside-background"
         src="Outside.jpg"
         alt="Snowy Christmas house exterior"
     >
 
-    <!-- Blue nighttime atmosphere -->
     <div class="blue-atmosphere"></div>
 
-    <!-- Doorstep placeholder -->
     <div class="doorstep-container">
         <img src="Doorstep.png" alt="House doorstep">
     </div>
 
-    <!-- Menu text -->
     <h1 class="menu-title">Merry Christmas!</h1>
 
     <p class="menu-subtitle">
         A little Christmas surprise awaits inside...
     </p>
 
-    <!-- Invisible clickable door -->
     <button
         class="door-button"
         id="doorButton"
         aria-label="Knock on the front door"
     ></button>
 
-    <!-- Knock counter -->
     <p class="knock-message" id="knockMessage">
         Click the door to knock (0/3)
     </p>
@@ -344,51 +428,125 @@ body {
 </section>
 
 
-<!-- =====================================
-     INSIDE HOUSE
-===================================== -->
+<!-- LOADING SCREEN -->
+
+<section id="loadingScreen" class="screen hidden-screen">
+
+    <div class="loading-content">
+
+        <h1 class="loading-heading">
+            Just a Moment...
+        </h1>
+
+        <p class="loading-subtitle">
+            Preparing your Christmas surprise
+        </p>
+
+        <div class="loading-bar">
+
+            <div class="loading-progress" id="loadingProgress">
+
+                <!-- Your custom peppermint image -->
+                <img
+                    src="Peppermint.png"
+                    class="peppermint-tip"
+                    alt=""
+                >
+
+            </div>
+
+        </div>
+
+        <div class="loading-percentage" id="loadingPercentage">
+            0%
+        </div>
+
+        <div class="tip-container">
+
+            <div class="tip-heading">
+                DID YOU KNOW...?
+            </div>
+
+            <p class="tip-text" id="tipText">
+                Loading a little Christmas magic...
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INSIDE HOUSE -->
 
 <section id="inside" class="screen hidden-screen">
 
-    <!-- Outdoor background -->
     <div class="outdoor" id="indoorOutdoor"></div>
 
-    <!-- Living room -->
     <div class="living-room" id="livingRoom"></div>
 
-    <!-- Christmas tree GIF -->
     <div class="tree-container" id="treeContainer">
+
         <img
             src="Tree.gif"
             alt="Animated Christmas Tree"
         >
+
     </div>
 
-    <!-- Interior title -->
-    <h1 class="inside-title">Welcome Inside!</h1>
+    <h1 class="inside-title">
+        Welcome Inside!
+    </h1>
 
 </section>
 
 
 <script>
 
-/* =====================================
-   DOOR KNOCKING SYSTEM
-===================================== */
+/* EDITABLE CHRISTMAS TIPS */
+
+const christmasTips = [
+
+    "Christmas trees were once decorated with real candles.",
+
+    "The tradition of hanging stockings is associated with the legend of Saint Nicholas.",
+
+    "Snowflakes usually have six sides because of the way water molecules arrange themselves when freezing.",
+
+    "The first artificial Christmas trees were made using dyed goose feathers.",
+
+    "Poinsettias are native to Mexico and are strongly associated with Christmas.",
+
+    "The word Noel comes from an old French word associated with Christmas.",
+
+    "The tradition of decorating evergreen trees goes back centuries.",
+
+    "Candy canes are traditionally associated with Christmas celebrations."
+
+];
+
+const selectedTip =
+    christmasTips[
+        Math.floor(Math.random() * christmasTips.length)
+    ];
+
+document.getElementById("tipText").textContent = selectedTip;
+
+
+/* DOOR KNOCKING */
 
 const doorButton = document.getElementById("doorButton");
 const knockMessage = document.getElementById("knockMessage");
 
 const outside = document.getElementById("outside");
 const inside = document.getElementById("inside");
+const loadingScreen = document.getElementById("loadingScreen");
 
 let knockCount = 0;
 let entering = false;
-
 let audioContext;
 
-
-/* Generate wooden knocking sound */
 
 function playKnock() {
 
@@ -437,7 +595,91 @@ function playKnock() {
 }
 
 
-/* Handle door clicks */
+/* LOADING SYSTEM */
+
+const loadingProgress =
+    document.getElementById("loadingProgress");
+
+const loadingPercentage =
+    document.getElementById("loadingPercentage");
+
+
+function updateLoadingBar(value) {
+
+    loadingProgress.style.width = value + "%";
+
+    loadingPercentage.textContent =
+        Math.floor(value) + "%";
+
+}
+
+
+function preloadTree() {
+
+    return new Promise((resolve) => {
+
+        const image = new Image();
+
+        image.src = "Tree.gif";
+
+        if (image.complete) {
+            resolve();
+            return;
+        }
+
+        image.onload = () => resolve();
+        image.onerror = () => resolve();
+
+    });
+
+}
+
+
+async function startLoading() {
+
+    loadingScreen.classList.remove("hidden-screen");
+    loadingScreen.classList.add("visible-screen");
+
+    updateLoadingBar(0);
+
+    const treePromise = preloadTree();
+
+    let progress = 0;
+
+    const progressInterval = setInterval(() => {
+
+        if (progress < 90) {
+
+            progress += Math.random() * 3 + 1;
+
+            if (progress > 90) {
+                progress = 90;
+            }
+
+            updateLoadingBar(progress);
+
+        }
+
+    }, 100);
+
+    await treePromise;
+
+    clearInterval(progressInterval);
+
+    updateLoadingBar(100);
+
+    await new Promise(resolve => setTimeout(resolve, 700));
+
+    loadingScreen.classList.remove("visible-screen");
+    loadingScreen.classList.add("hidden-screen");
+
+    inside.classList.remove("hidden-screen");
+    inside.classList.add("visible-screen");
+
+}
+
+
+/* DOOR CLICK HANDLER */
 
 doorButton.addEventListener("click", () => {
 
@@ -464,18 +706,18 @@ doorButton.addEventListener("click", () => {
             outside.classList.remove("visible-screen");
             outside.classList.add("hidden-screen");
 
-            inside.classList.remove("hidden-screen");
-            inside.classList.add("visible-screen");
+            setTimeout(() => {
+                startLoading();
+            }, 1500);
 
         }, 900);
+
     }
 
 });
 
 
-/* =====================================
-   OUTSIDE SNOWFALL
-===================================== */
+/* OUTSIDE SNOWFALL */
 
 function createSnowflake() {
 
@@ -497,6 +739,7 @@ function createSnowflake() {
     setTimeout(() => {
         snowflake.remove();
     }, duration * 1000);
+
 }
 
 setInterval(createSnowflake, 180);
@@ -506,13 +749,16 @@ for (let i = 0; i < 35; i++) {
 }
 
 
-/* =====================================
-   INTERIOR MOUSE PARALLAX
-===================================== */
+/* INTERIOR PARALLAX */
 
-const indoorOutdoor = document.getElementById("indoorOutdoor");
-const livingRoom = document.getElementById("livingRoom");
-const tree = document.getElementById("treeContainer");
+const indoorOutdoor =
+    document.getElementById("indoorOutdoor");
+
+const livingRoom =
+    document.getElementById("livingRoom");
+
+const tree =
+    document.getElementById("treeContainer");
 
 let mouseX = 0;
 let mouseY = 0;
@@ -530,6 +776,7 @@ window.addEventListener("mousemove", (event) => {
 
 });
 
+
 function animateParallax() {
 
     currentX += (mouseX - currentX) * 0.08;
@@ -545,6 +792,7 @@ function animateParallax() {
         `translate(${currentX * -45}px, ${currentY * -45}px)`;
 
     requestAnimationFrame(animateParallax);
+
 }
 
 animateParallax();
