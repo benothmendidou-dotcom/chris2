@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -448,7 +447,7 @@ body {
 
                 <!-- Your custom peppermint image -->
                 <img
-                    src="peppermint (1).png"
+                    src="Peppermint.png"
                     class="peppermint-tip"
                     alt=""
                 >
@@ -611,6 +610,12 @@ function updateLoadingBar(value) {
     loadingPercentage.textContent =
         Math.floor(value) + "%";
 
+    // Rotate the peppermint as it travels along the loading bar.
+    const peppermintTip = document.querySelector(".peppermint-tip");
+
+    peppermintTip.style.transform =
+        `translateY(-50%) rotate(${value * 18}deg)`;
+
 }
 
 
@@ -642,31 +647,37 @@ async function startLoading() {
 
     updateLoadingBar(0);
 
-    const treePromise = preloadTree();
+    // Preload the tree while the decorative bar runs.
+    preloadTree();
 
-    let progress = 0;
+    // Loading bar takes approximately 5 seconds.
+    const loadingDuration = 5000;
+    const loadingStart = performance.now();
 
-    const progressInterval = setInterval(() => {
+    await new Promise(resolve => {
 
-        if (progress < 90) {
+        function animateLoading(now) {
 
-            progress += Math.random() * 3 + 1;
+            const elapsed = now - loadingStart;
 
-            if (progress > 90) {
-                progress = 90;
-            }
+            const progress = Math.min(
+                (elapsed / loadingDuration) * 100,
+                100
+            );
 
             updateLoadingBar(progress);
 
+            if (progress < 100) {
+                requestAnimationFrame(animateLoading);
+            } else {
+                resolve();
+            }
+
         }
 
-    }, 100);
+        requestAnimationFrame(animateLoading);
 
-    await treePromise;
-
-    clearInterval(progressInterval);
-
-    updateLoadingBar(100);
+    });
 
     await new Promise(resolve => setTimeout(resolve, 700));
 
