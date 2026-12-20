@@ -19,14 +19,173 @@ body {
     font-family: Georgia, serif;
 }
 
-.scene {
+.screen {
     position: fixed;
     inset: 0;
-    perspective: 1000px;
     overflow: hidden;
+    transition: opacity 1.6s ease;
 }
 
-/* OUTDOOR PLACEHOLDER */
+.visible-screen {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hidden-screen {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =====================================
+   OUTSIDE MAIN MENU
+===================================== */
+
+#outside {
+    z-index: 10;
+    background: #101b36;
+}
+
+/* Exterior image placeholder */
+
+.outside-background {
+    position: absolute;
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Cold blue atmosphere over everything */
+
+.blue-atmosphere {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 48, 100, 0.42);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Doorstep image placeholder */
+
+.doorstep-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    height: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.doorstep-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Main title */
+
+.menu-title {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff0d2;
+    font-size: clamp(30px, 5vw, 65px);
+    text-shadow: 0 4px 15px #000;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 4;
+}
+
+.menu-subtitle {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e0eaff;
+    font-size: clamp(14px, 2vw, 21px);
+    text-shadow: 0 2px 8px #000;
+    text-align: center;
+    z-index: 4;
+    width: 90%;
+}
+
+/* Invisible clickable door */
+
+.door-button {
+    position: absolute;
+    left: 41%;
+    top: 20%;
+    width: 18%;
+    height: 57%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.door-button:focus-visible {
+    outline: 3px solid #dceaff;
+    outline-offset: 5px;
+}
+
+/* Knock message */
+
+.knock-message {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: clamp(15px, 2vw, 22px);
+    text-align: center;
+    text-shadow: 0 2px 8px #000;
+    z-index: 6;
+    white-space: nowrap;
+}
+
+/* =====================================
+   OUTSIDE SNOW
+===================================== */
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.8;
+    animation: snowfall linear forwards;
+    z-index: 3;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(50px);
+    }
+}
+
+/* =====================================
+   INSIDE HOUSE
+===================================== */
+
+#inside {
+    z-index: 1;
+    background: #101b36;
+}
+
+/* Outdoor view through the room */
+
 .outdoor {
     position: absolute;
     inset: -5%;
@@ -39,11 +198,12 @@ body {
         #d5e5f2 100%
     );
     z-index: 1;
-    will-change: transform;
     overflow: hidden;
+    will-change: transform;
 }
 
-/* LIVING ROOM PLACEHOLDER */
+/* Living room placeholder */
+
 .living-room {
     position: absolute;
     top: 8%;
@@ -61,7 +221,8 @@ body {
     will-change: transform;
 }
 
-/* TREE GIF */
+/* Animated tree */
+
 .tree-container {
     position: absolute;
     inset: 0;
@@ -80,10 +241,12 @@ body {
     max-width: 45vw;
     max-height: 85vh;
     object-fit: contain;
+    background: transparent;
 }
 
-/* TITLE */
-.title {
+/* Interior title */
+
+.inside-title {
     position: absolute;
     top: 4%;
     left: 50%;
@@ -92,34 +255,26 @@ body {
     color: #fff3d5;
     font-size: clamp(25px, 4vw, 48px);
     text-align: center;
-    text-shadow:
-        0 3px 10px rgba(0,0,0,0.6),
-        0 0 20px rgba(255,255,255,0.3);
+    text-shadow: 0 3px 10px rgba(0,0,0,0.6);
     white-space: nowrap;
 }
 
-/* SNOW */
-.snowflake {
-    position: absolute;
-    top: -20px;
-    color: white;
-    pointer-events: none;
-    user-select: none;
-    opacity: 0.85;
-    animation: snowfall linear infinite;
-}
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
-@keyframes snowfall {
-    0% {
-        transform: translateY(-10px) translateX(0);
-    }
-    100% {
-        transform: translateY(110vh) translateX(50px);
-    }
-}
-
-/* RESPONSIVE */
 @media (max-width: 600px) {
+
+    .doorstep-container {
+        width: 95%;
+        height: 30%;
+    }
+
+    .door-button {
+        left: 32%;
+        width: 36%;
+    }
+
     .living-room {
         left: 2%;
         width: 96%;
@@ -133,8 +288,12 @@ body {
         max-height: none;
     }
 
-    .title {
-        top: 3%;
+    .menu-title {
+        top: 7%;
+    }
+
+    .menu-subtitle {
+        top: 19%;
     }
 }
 </style>
@@ -142,63 +301,184 @@ body {
 
 <body>
 
-<div class="scene">
+<!-- =====================================
+     OUTSIDE MAIN MENU
+===================================== -->
 
-    <!-- OUTDOOR BACKGROUND -->
-    <div class="outdoor" id="outdoor"></div>
+<section id="outside" class="screen visible-screen">
 
-    <!-- LIVING ROOM -->
-    <div class="living-room" id="livingRoom"></div>
+    <!-- Outside house placeholder -->
+    <img
+        class="outside-background"
+        src="Outside.jpg"
+        alt="Snowy Christmas house exterior"
+    >
 
-    <!-- CHRISTMAS TREE GIF -->
-    <div class="tree-container" id="treeContainer">
-        <img src="Tree.gif" alt="Animated Christmas Tree">
+    <!-- Blue nighttime atmosphere -->
+    <div class="blue-atmosphere"></div>
+
+    <!-- Doorstep placeholder -->
+    <div class="doorstep-container">
+        <img src="Doorstep.png" alt="House doorstep">
     </div>
 
-    <!-- TITLE -->
-    <h1 class="title">Merry Christmas!</h1>
+    <!-- Menu text -->
+    <h1 class="menu-title">Merry Christmas!</h1>
 
-</div>
+    <p class="menu-subtitle">
+        A little Christmas surprise awaits inside...
+    </p>
+
+    <!-- Invisible clickable door -->
+    <button
+        class="door-button"
+        id="doorButton"
+        aria-label="Knock on the front door"
+    ></button>
+
+    <!-- Knock counter -->
+    <p class="knock-message" id="knockMessage">
+        Click the door to knock (0/3)
+    </p>
+
+</section>
+
+
+<!-- =====================================
+     INSIDE HOUSE
+===================================== -->
+
+<section id="inside" class="screen hidden-screen">
+
+    <!-- Outdoor background -->
+    <div class="outdoor" id="indoorOutdoor"></div>
+
+    <!-- Living room -->
+    <div class="living-room" id="livingRoom"></div>
+
+    <!-- Christmas tree GIF -->
+    <div class="tree-container" id="treeContainer">
+        <img
+            src="Tree.gif"
+            alt="Animated Christmas Tree"
+        >
+    </div>
+
+    <!-- Interior title -->
+    <h1 class="inside-title">Welcome Inside!</h1>
+
+</section>
+
 
 <script>
-/* MOUSE PARALLAX */
-const outdoor = document.getElementById("outdoor");
-const livingRoom = document.getElementById("livingRoom");
-const tree = document.getElementById("treeContainer");
 
-let mouseX = 0;
-let mouseY = 0;
+/* =====================================
+   DOOR KNOCKING SYSTEM
+===================================== */
 
-let currentX = 0;
-let currentY = 0;
+const doorButton = document.getElementById("doorButton");
+const knockMessage = document.getElementById("knockMessage");
 
-window.addEventListener("mousemove", (event) => {
-    mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
-});
+const outside = document.getElementById("outside");
+const inside = document.getElementById("inside");
 
-function animateParallax() {
-    currentX += (mouseX - currentX) * 0.08;
-    currentY += (mouseY - currentY) * 0.08;
+let knockCount = 0;
+let entering = false;
 
-    outdoor.style.transform =
-        `translate(${currentX * -15}px, ${currentY * -15}px)`;
+let audioContext;
 
-    livingRoom.style.transform =
-        `translate(${currentX * -30}px, ${currentY * -30}px)`;
 
-    tree.style.transform =
-        `translate(${currentX * -45}px, ${currentY * -45}px)`;
+/* Generate wooden knocking sound */
 
-    requestAnimationFrame(animateParallax);
+function playKnock() {
+
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "triangle";
+
+    oscillator.frequency.setValueAtTime(115, now);
+
+    oscillator.frequency.exponentialRampToValueAtTime(
+        65,
+        now + 0.09
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.5,
+        now + 0.008
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + 0.16
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.17);
 }
 
-animateParallax();
 
-/* SNOWFALL */
-const snowContainer = document.getElementById("outdoor");
+/* Handle door clicks */
+
+doorButton.addEventListener("click", () => {
+
+    if (entering) return;
+
+    knockCount++;
+
+    playKnock();
+
+    knockMessage.textContent =
+        `Knocking... (${knockCount}/3)`;
+
+    if (knockCount === 3) {
+
+        entering = true;
+
+        knockMessage.textContent =
+            "Someone is opening the door...";
+
+        doorButton.disabled = true;
+
+        setTimeout(() => {
+
+            outside.classList.remove("visible-screen");
+            outside.classList.add("hidden-screen");
+
+            inside.classList.remove("hidden-screen");
+            inside.classList.add("visible-screen");
+
+        }, 900);
+    }
+
+});
+
+
+/* =====================================
+   OUTSIDE SNOWFALL
+===================================== */
 
 function createSnowflake() {
+
     const snowflake = document.createElement("div");
 
     snowflake.className = "snowflake";
@@ -212,7 +492,7 @@ function createSnowflake() {
     snowflake.style.animationDuration = duration + "s";
     snowflake.style.opacity = Math.random() * 0.6 + 0.3;
 
-    snowContainer.appendChild(snowflake);
+    outside.appendChild(snowflake);
 
     setTimeout(() => {
         snowflake.remove();
@@ -221,10 +501,54 @@ function createSnowflake() {
 
 setInterval(createSnowflake, 180);
 
-/* INITIAL SNOW */
 for (let i = 0; i < 35; i++) {
     setTimeout(createSnowflake, Math.random() * 4000);
 }
+
+
+/* =====================================
+   INTERIOR MOUSE PARALLAX
+===================================== */
+
+const indoorOutdoor = document.getElementById("indoorOutdoor");
+const livingRoom = document.getElementById("livingRoom");
+const tree = document.getElementById("treeContainer");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let currentX = 0;
+let currentY = 0;
+
+window.addEventListener("mousemove", (event) => {
+
+    mouseX =
+        (event.clientX / window.innerWidth - 0.5) * 2;
+
+    mouseY =
+        (event.clientY / window.innerHeight - 0.5) * 2;
+
+});
+
+function animateParallax() {
+
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+
+    indoorOutdoor.style.transform =
+        `translate(${currentX * -15}px, ${currentY * -15}px)`;
+
+    livingRoom.style.transform =
+        `translate(${currentX * -30}px, ${currentY * -30}px)`;
+
+    tree.style.transform =
+        `translate(${currentX * -45}px, ${currentY * -45}px)`;
+
+    requestAnimationFrame(animateParallax);
+}
+
+animateParallax();
+
 </script>
 
 </body>
